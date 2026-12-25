@@ -1,0 +1,90 @@
+[
+  {
+    "id": "r1", "name": "QuickBite Kitchen", "cuisines": ["North Indian", "Indian"], "rating": 4.5, "deliveryTimeMinutes": 25, "costForTwoPaise": 45000, "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900",
+    "dishes": [
+      {"id":"r1-d1","name":"Paneer Butter Masala","description":"Soft paneer in a creamy tomato gravy with a gentle spice finish.","pricePaise":24900,"isVeg":true,"rating":4.7,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=700"},
+      {"id":"r1-d2","name":"Chicken Biryani","description":"Fragrant basmati rice layered with warmly spiced chicken.","pricePaise":28900,"isVeg":false,"rating":4.6,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1563379091339-03246963d96c?w=700"},
+      {"id":"r1-d3","name":"Dal Tadka","description":"Yellow lentils finished with cumin, garlic and herbs.","pricePaise":17900,"isVeg":true,"rating":4.4,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=700"},
+      {"id":"r1-d4","name":"Butter Chicken","description":"Tandoor cooked chicken in a smooth buttery tomato sauce.","pricePaise":27900,"isVeg":false,"rating":4.5,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=700"},
+      {"id":"r1-d5","name":"Garlic Naan","description":"Soft leavened bread topped with garlic and fresh coriander.","pricePaise":4900,"isVeg":true,"rating":4.3,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700"},
+      {"id":"r1-d6","name":"Chicken Tikka","description":"Yogurt marinated chicken grilled in the tandoor.","pricePaise":22900,"isVeg":false,"rating":4.4,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=700"}
+    ]
+  },
+  {
+    "id": "r2", "name": "Green Leaf Cafe", "cuisines": ["South Indian", "Vegetarian"], "rating": 4.3, "deliveryTimeMinutes": 22, "costForTwoPaise": 32000, "imageUrl": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900",
+    "dishes": [
+      {"id":"r2-d1","name":"Masala Dosa","description":"Crisp rice crepe with potato masala, sambar and chutneys.","pricePaise":12900,"isVeg":true,"rating":4.6,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=700"},
+      {"id":"r2-d2","name":"Idli Sambar","description":"Steamed rice cakes served with lentil sambar and chutney.","pricePaise":9900,"isVeg":true,"rating":4.4,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=700"},
+      {"id":"r2-d3","name":"Paneer Dosa","description":"Golden dosa filled with spiced paneer and onions.","pricePaise":15900,"isVeg":true,"rating":4.5,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1630383249896-424e482df921?w=700"},
+      {"id":"r2-d4","name":"Veg Uttapam","description":"Thick rice pancake topped with vegetables and herbs.","pricePaise":13900,"isVeg":true,"rating":4.2,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1630383249896-424e482df921?w=700"},
+      {"id":"r2-d5","name":"Lemon Rice","description":"Fluffy rice tempered with lemon, mustard and curry leaves.","pricePaise":11900,"isVeg":true,"rating":4.1,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=700"},
+      {"id":"r2-d6","name":"Medu Vada","description":"Crispy lentil doughnuts with coconut chutney.","pricePaise":8900,"isVeg":true,"rating":4.3,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=700"}
+    ]
+  },
+  {
+    "id": "r3", "name": "Spice Route", "cuisines": ["Indian", "Biryani"], "rating": 4.6, "deliveryTimeMinutes": 30, "costForTwoPaise": 50000, "imageUrl": "https://images.unsplash.com/photo-1552566626-52f8b828add9?w=900",
+    "dishes": [
+      {"id":"r3-d1","name":"Hyderabadi Chicken Biryani","description":"Aromatic dum biryani with tender chicken and saffron rice.","pricePaise":31900,"isVeg":false,"rating":4.8,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1563379091339-03246963d96c?w=700"},
+      {"id":"r3-d2","name":"Paneer 65","description":"Crisp paneer bites tossed with curry leaves and spices.","pricePaise":19900,"isVeg":true,"rating":4.4,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=700"},
+      {"id":"r3-d3","name":"Mutton Biryani","description":"Slow cooked mutton and basmati rice with fragrant spices.","pricePaise":36900,"isVeg":false,"rating":4.7,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1563379091339-03246963d96c?w=700"},
+      {"id":"r3-d4","name":"Veg Biryani","description":"Basmati rice with seasonal vegetables and whole spices.","pricePaise":22900,"isVeg":true,"rating":4.2,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=700"},
+      {"id":"r3-d5","name":"Chicken 65","description":"Spicy fried chicken with curry leaves and a squeeze of lime.","pricePaise":21900,"isVeg":false,"rating":4.5,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=700"},
+      {"id":"r3-d6","name":"Raita","description":"Cool yogurt with cucumber, herbs and roasted cumin.","pricePaise":5900,"isVeg":true,"rating":4.1,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1571212515416-fef01fc43637?w=700"}
+    ]
+  },
+  {
+    "id": "r4", "name": "The Noodle Box", "cuisines": ["Chinese", "Asian"], "rating": 4.2, "deliveryTimeMinutes": 28, "costForTwoPaise": 40000, "imageUrl": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=900",
+    "dishes": [
+      {"id":"r4-d1","name":"Veg Hakka Noodles","description":"Wok tossed noodles with crisp vegetables and soy.","pricePaise":16900,"isVeg":true,"rating":4.3,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=700"},
+      {"id":"r4-d2","name":"Chicken Fried Rice","description":"Wok fried rice with egg, chicken and spring onion.","pricePaise":19900,"isVeg":false,"rating":4.4,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=700"},
+      {"id":"r4-d3","name":"Chilli Paneer","description":"Paneer cubes in a tangy Indo Chinese chilli sauce.","pricePaise":18900,"isVeg":true,"rating":4.2,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=700"},
+      {"id":"r4-d4","name":"Chicken Momos","description":"Steamed chicken dumplings with house chilli dip.","pricePaise":14900,"isVeg":false,"rating":4.5,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1563245372-f21724e3856d?w=700"},
+      {"id":"r4-d5","name":"Veg Spring Rolls","description":"Crispy rolls filled with cabbage and vegetables.","pricePaise":12900,"isVeg":true,"rating":4.1,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1544025162-d76694265947?w=700"},
+      {"id":"r4-d6","name":"Schezwan Chicken","description":"Chicken tossed in a bold, garlic-rich Schezwan sauce.","pricePaise":22900,"isVeg":false,"rating":4.3,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=700"}
+    ]
+  },
+  {
+    "id": "r5", "name": "Burger Barn", "cuisines": ["Burgers", "American"], "rating": 4.1, "deliveryTimeMinutes": 20, "costForTwoPaise": 38000, "imageUrl": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900",
+    "dishes": [
+      {"id":"r5-d1","name":"Classic Veg Burger","description":"Grilled vegetable patty with lettuce and house sauce.","pricePaise":14900,"isVeg":true,"rating":4.2,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1520072959219-c595dc870360?w=700"},
+      {"id":"r5-d2","name":"Chicken Cheese Burger","description":"Chicken patty with cheddar, lettuce and pickles.","pricePaise":19900,"isVeg":false,"rating":4.4,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"},
+      {"id":"r5-d3","name":"Paneer Tikka Burger","description":"Spiced paneer and crunchy onions in a toasted bun.","pricePaise":17900,"isVeg":true,"rating":4.3,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=700"},
+      {"id":"r5-d4","name":"Crispy Chicken Burger","description":"Crispy chicken fillet with creamy pepper mayo.","pricePaise":18900,"isVeg":false,"rating":4.2,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"},
+      {"id":"r5-d5","name":"French Fries","description":"Golden potato fries with a light seasoning.","pricePaise":9900,"isVeg":true,"rating":4.1,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700"},
+      {"id":"r5-d6","name":"BBQ Chicken Burger","description":"Smoky barbecue chicken with slaw and onion.","pricePaise":21900,"isVeg":false,"rating":4.3,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=700"}
+    ]
+  },
+  {
+    "id": "r6", "name": "Pizza Patch", "cuisines": ["Pizza", "Italian"], "rating": 4.4, "deliveryTimeMinutes": 32, "costForTwoPaise": 55000, "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900",
+    "dishes": [
+      {"id":"r6-d1","name":"Margherita Pizza","description":"Classic pizza with tomato, mozzarella and basil.","pricePaise":24900,"isVeg":true,"rating":4.5,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=700"},
+      {"id":"r6-d2","name":"Chicken Pepperoni Pizza","description":"Pepperoni, chicken and mozzarella on a crisp crust.","pricePaise":32900,"isVeg":false,"rating":4.6,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700"},
+      {"id":"r6-d3","name":"Farmhouse Pizza","description":"Mushroom, capsicum, onion and sweet corn.","pricePaise":29900,"isVeg":true,"rating":4.3,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=700"},
+      {"id":"r6-d4","name":"BBQ Chicken Pizza","description":"Smoky barbecue chicken with red onion and cheese.","pricePaise":33900,"isVeg":false,"rating":4.4,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700"},
+      {"id":"r6-d5","name":"Garlic Bread","description":"Toasted bread with garlic butter and herbs.","pricePaise":11900,"isVeg":true,"rating":4.2,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1619531040576-f9416740661d?w=700"},
+      {"id":"r6-d6","name":"Chicken Wings","description":"Oven baked wings tossed in a mild smoky glaze.","pricePaise":21900,"isVeg":false,"rating":4.1,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=700"}
+    ]
+  },
+  {
+    "id": "r7", "name": "Salad Story", "cuisines": ["Healthy", "Salads"], "rating": 4.0, "deliveryTimeMinutes": 18, "costForTwoPaise": 35000, "imageUrl": "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900",
+    "dishes": [
+      {"id":"r7-d1","name":"Garden Veg Salad","description":"Fresh greens, cucumber, tomato and lemon dressing.","pricePaise":15900,"isVeg":true,"rating":4.2,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700"},
+      {"id":"r7-d2","name":"Grilled Chicken Salad","description":"Grilled chicken, greens and a light herb dressing.","pricePaise":22900,"isVeg":false,"rating":4.4,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700"},
+      {"id":"r7-d3","name":"Paneer Protein Bowl","description":"Paneer, brown rice, greens and yogurt dressing.","pricePaise":21900,"isVeg":true,"rating":4.3,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700"},
+      {"id":"r7-d4","name":"Egg Power Bowl","description":"Boiled eggs with grains, greens and fresh vegetables.","pricePaise":19900,"isVeg":false,"rating":4.1,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700"},
+      {"id":"r7-d5","name":"Greek Salad","description":"Tomatoes, cucumber, olives and feta with herbs.","pricePaise":18900,"isVeg":true,"rating":4.2,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700"},
+      {"id":"r7-d6","name":"Tuna Salad","description":"Tuna flakes with crisp greens and lemon dressing.","pricePaise":24900,"isVeg":false,"rating":4.0,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700"}
+    ]
+  },
+  {
+    "id": "r8", "name": "Sweet Treats", "cuisines": ["Desserts", "Bakery"], "rating": 4.7, "deliveryTimeMinutes": 24, "costForTwoPaise": 30000, "imageUrl": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900",
+    "dishes": [
+      {"id":"r8-d1","name":"Chocolate Brownie","description":"Warm chocolate brownie with a soft, fudgy centre.","pricePaise":12900,"isVeg":true,"rating":4.8,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700"},
+      {"id":"r8-d2","name":"Chicken Puff","description":"Flaky pastry filled with mildly spiced chicken.","pricePaise":8900,"isVeg":false,"rating":4.3,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700"},
+      {"id":"r8-d3","name":"Blueberry Cheesecake","description":"Creamy baked cheesecake with blueberry topping.","pricePaise":17900,"isVeg":true,"rating":4.7,"isBestseller":true,"imageUrl":"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=700"},
+      {"id":"r8-d4","name":"Eggless Chocolate Cake","description":"Moist chocolate sponge with smooth chocolate icing.","pricePaise":15900,"isVeg":true,"rating":4.5,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700"},
+      {"id":"r8-d5","name":"Vanilla Cupcake","description":"Soft vanilla cupcake finished with vanilla frosting.","pricePaise":7900,"isVeg":true,"rating":4.3,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=700"},
+      {"id":"r8-d6","name":"Pineapple Pastry","description":"Light sponge, cream and sweet pineapple pieces.","pricePaise":9900,"isVeg":true,"rating":4.4,"isBestseller":false,"imageUrl":"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700"}
+    ]
+  }
+]
