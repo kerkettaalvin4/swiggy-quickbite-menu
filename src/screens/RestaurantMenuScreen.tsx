@@ -1,12 +1,14 @@
 import { Image } from 'expo-image';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
-import type { Restaurant } from '../types/menu';
+import { Pressable } from 'react-native';
+import type { Dish, Restaurant } from '../types/menu';
 
 interface RestaurantMenuScreenProps {
   restaurant: Restaurant;
+  onOpenDish: (dish: Dish) => void;
 }
 
-export default function RestaurantMenuScreen({ restaurant }: RestaurantMenuScreenProps) {
+export default function RestaurantMenuScreen({ restaurant, onOpenDish }: RestaurantMenuScreenProps) {
   return (
     <FlatList
       data={restaurant.dishes}
@@ -20,7 +22,7 @@ export default function RestaurantMenuScreen({ restaurant }: RestaurantMenuScree
         </View>
       }
       renderItem={({ item }) => (
-        <View style={styles.dish}>
+        <Pressable accessibilityRole="button" accessibilityLabel={`View ${item.name} details`} onPress={() => onOpenDish(item)} style={styles.dish}>
           <View style={styles.dishInfo}>
             <View style={[styles.foodMark, item.isVeg ? styles.vegMark : styles.nonVegMark]}>
               <View style={[styles.foodDot, item.isVeg ? styles.vegDot : styles.nonVegDot]} />
@@ -31,7 +33,7 @@ export default function RestaurantMenuScreen({ restaurant }: RestaurantMenuScree
             {item.isBestseller ? <Text style={styles.bestseller}>Bestseller</Text> : null}
           </View>
           <Image source={{ uri: item.imageUrl }} style={styles.image} contentFit="cover" />
-        </View>
+        </Pressable>
       )}
       showsVerticalScrollIndicator={false}
     />

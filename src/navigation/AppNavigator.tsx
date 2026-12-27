@@ -4,7 +4,8 @@ import { createNativeStackNavigator, type NativeStackScreenProps } from '@react-
 import { StyleSheet, Text, View } from 'react-native';
 import HomeScreen from '../screens/HomeScreen';
 import RestaurantMenuScreen from '../screens/RestaurantMenuScreen';
-import type { Restaurant } from '../types/menu';
+import DishDetailsScreen from '../screens/DishDetailsScreen';
+import type { Dish, Restaurant } from '../types/menu';
 
 type RootTabParamList = {
   Home: undefined;
@@ -15,6 +16,7 @@ type RootTabParamList = {
 type HomeStackParamList = {
   RestaurantList: undefined;
   RestaurantMenu: { restaurant: Restaurant };
+  DishDetails: { restaurant: Restaurant; dish: Dish };
 };
 
 const Tab = createBottomTabNavigator<RootTabParamList>();
@@ -39,8 +41,18 @@ function HomeStackNavigator() {
       <HomeStack.Screen
         name="RestaurantMenu"
         options={({ route }) => ({ title: route.params.restaurant.name })}
-        component={({ route }: NativeStackScreenProps<HomeStackParamList, 'RestaurantMenu'>) => (
-          <RestaurantMenuScreen restaurant={route.params.restaurant} />
+        component={({ route, navigation }: NativeStackScreenProps<HomeStackParamList, 'RestaurantMenu'>) => (
+          <RestaurantMenuScreen
+            restaurant={route.params.restaurant}
+            onOpenDish={(dish) => navigation.navigate('DishDetails', { restaurant: route.params.restaurant, dish })}
+          />
+        )}
+      />
+      <HomeStack.Screen
+        name="DishDetails"
+        options={({ route }) => ({ title: route.params.dish.name })}
+        component={({ route }: NativeStackScreenProps<HomeStackParamList, 'DishDetails'>) => (
+          <DishDetailsScreen restaurant={route.params.restaurant} dish={route.params.dish} />
         )}
       />
     </HomeStack.Navigator>
