@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Restaurant } from '../types/menu';
+import { useFavourites } from '../state/FavouritesContext';
 
 interface RestaurantCardProps {
   restaurant: Restaurant;
@@ -8,6 +9,8 @@ interface RestaurantCardProps {
 }
 
 export default function RestaurantCard({ restaurant, onPress }: RestaurantCardProps) {
+  const { favouriteIds, toggleFavourite } = useFavourites();
+  const isFavourite = favouriteIds.includes(restaurant.id);
   return (
     <Pressable
       accessibilityRole="button"
@@ -22,6 +25,18 @@ export default function RestaurantCard({ restaurant, onPress }: RestaurantCardPr
         transition={180}
         accessibilityLabel={`${restaurant.name} restaurant`}
       />
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={isFavourite ? `Remove ${restaurant.name} from favourites` : `Add ${restaurant.name} to favourites`}
+        accessibilityState={{ selected: isFavourite }}
+        onPress={(event) => {
+          event.stopPropagation();
+          toggleFavourite(restaurant.id);
+        }}
+        style={styles.heartButton}
+      >
+        <Text style={[styles.heart, isFavourite && styles.heartFilled]}>{isFavourite ? '♥' : '♡'}</Text>
+      </Pressable>
       <View style={styles.details}>
         <View style={styles.nameRow}>
           <Text style={styles.name} numberOfLines={1}>{restaurant.name}</Text>
@@ -48,6 +63,9 @@ const styles = StyleSheet.create({
   },
   pressed: { opacity: 0.85 },
   image: { width: '100%', height: 170, backgroundColor: '#f1e9e4' },
+  heartButton: { position: 'absolute', top: 12, right: 12, width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 22, backgroundColor: '#ffffffee' },
+  heart: { fontSize: 27, color: '#514944' },
+  heartFilled: { color: '#e94e4e' },
   details: { paddingHorizontal: 16, paddingVertical: 13 },
   nameRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   name: { flex: 1, color: '#292321', fontSize: 18, fontWeight: '700' },

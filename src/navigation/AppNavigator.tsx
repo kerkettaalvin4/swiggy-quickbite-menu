@@ -1,22 +1,25 @@
-import { NavigationContainer } from '@react-navigation/native';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { NavigationContainer, type NavigatorScreenParams } from '@react-navigation/native';
+import { createBottomTabNavigator, type BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator, type NativeStackScreenProps } from '@react-navigation/native-stack';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import HomeScreen from '../screens/HomeScreen';
 import RestaurantMenuScreen from '../screens/RestaurantMenuScreen';
 import DishDetailsScreen from '../screens/DishDetailsScreen';
+import FavouritesScreen from '../screens/FavouritesScreen';
+import CartScreen from '../screens/CartScreen';
 import type { Dish, Restaurant } from '../types/menu';
-
-type RootTabParamList = {
-  Home: undefined;
-  Favourites: undefined;
-  Cart: undefined;
-};
+import { useCart } from '../state/CartContext';
 
 type HomeStackParamList = {
   RestaurantList: undefined;
   RestaurantMenu: { restaurant: Restaurant };
   DishDetails: { restaurant: Restaurant; dish: Dish };
+};
+
+type RootTabParamList = {
+  Home: NavigatorScreenParams<HomeStackParamList> | undefined;
+  Favourites: undefined;
+  Cart: undefined;
 };
 
 const Tab = createBottomTabNavigator<RootTabParamList>();
@@ -35,7 +38,10 @@ function HomeStackNavigator() {
         name="RestaurantList"
         options={{ title: 'QuickBite' }}
         component={({ navigation }: NativeStackScreenProps<HomeStackParamList, 'RestaurantList'>) => (
-          <HomeScreen onOpenRestaurant={(restaurant) => navigation.navigate('RestaurantMenu', { restaurant })} />
+          <HomeScreen
+            onOpenRestaurant={(restaurant) => navigation.navigate('RestaurantMenu', { restaurant })}
+            onViewCart={() => navigation.getParent()?.navigate('Cart' as never)}
+          />
         )}
       />
       <HomeStack.Screen
@@ -45,6 +51,7 @@ function HomeStackNavigator() {
           <RestaurantMenuScreen
             restaurant={route.params.restaurant}
             onOpenDish={(dish) => navigation.navigate('DishDetails', { restaurant: route.params.restaurant, dish })}
+            onViewCart={() => navigation.getParent()?.navigate('Cart' as never)}
           />
         )}
       />
@@ -59,24 +66,16 @@ function HomeStackNavigator() {
   );
 }
 
-function PlaceholderScreen({ title, message }: { title: string; message: string }) {
+function FavouritesTabScreen({ navigation }: BottomTabScreenProps<RootTabParamList, 'Favourites'>) {
   return (
-    <View style={styles.screen}>
-      <Text style={styles.title}>{title}</Text>
-      <Text style={styles.message}>{message}</Text>
-    </View>
+    <FavouritesScreen
+      onOpenRestaurant={(restaurant) => navigation.navigate('Home', { screen: 'RestaurantMenu', params: { restaurant } })}
+    />
   );
 }
 
-function FavouritesScreen() {
-  return <PlaceholderScreen title="Favourites" message="Your saved restaurants will appear here." />;
-}
-
-function CartScreen() {
-  return <PlaceholderScreen title="Your cart" message="Your selected dishes will appear here." />;
-}
-
 export default function AppNavigator() {
+  const { itemCount } = useCart();
   return (
     <NavigationContainer>
       <Tab.Navigator
@@ -90,8 +89,15 @@ export default function AppNavigator() {
         }}
       >
         <Tab.Screen name="Home" component={HomeStackNavigator} options={{ headerShown: false }} />
-        <Tab.Screen name="Favourites" component={FavouritesScreen} />
-        <Tab.Screen name="Cart" component={CartScreen} options={{ title: 'Your cart' }} />
+        <Tab.Screen
+          name="Favourites"
+          component={FavouritesTabScreen}
+        />
+        <Tab.Screen
+          name="Cart"
+          component={CartScreen}
+          options={{ title: 'Your cart', tabBarBadge: itemCount > 0 ? itemCount : undefined, tabBarBadgeStyle: { backgroundColor: '#f26a21' } }}
+        />
       </Tab.Navigator>
     </NavigationContainer>
   );
@@ -102,13 +108,4 @@ const styles = StyleSheet.create({
   headerTitle: { color: '#292321', fontWeight: '700' },
   tabBar: { backgroundColor: '#ffffff' },
   tabLabel: { fontSize: 12, fontWeight: '600' },
-  screen: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 24,
-    backgroundColor: '#fffaf6',
-  },
-  title: { color: '#292321', fontSize: 26, fontWeight: '700', marginBottom: 8 },
-  message: { color: '#68615d', fontSize: 16, textAlign: 'center' },
 });

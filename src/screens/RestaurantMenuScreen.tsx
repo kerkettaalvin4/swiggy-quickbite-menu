@@ -1,15 +1,21 @@
 import { Image } from 'expo-image';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { Pressable } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import DishCartControl from '../components/DishCartControl';
+import ViewCartBar from '../components/ViewCartBar';
+import { useCart } from '../state/CartContext';
 import type { Dish, Restaurant } from '../types/menu';
 
 interface RestaurantMenuScreenProps {
   restaurant: Restaurant;
   onOpenDish: (dish: Dish) => void;
+  onViewCart: () => void;
 }
 
-export default function RestaurantMenuScreen({ restaurant, onOpenDish }: RestaurantMenuScreenProps) {
+export default function RestaurantMenuScreen({ restaurant, onOpenDish, onViewCart }: RestaurantMenuScreenProps) {
+  const { cart, addDish, increase, decrease } = useCart();
+
   return (
+    <View style={styles.screen}>
     <FlatList
       data={restaurant.dishes}
       keyExtractor={(dish) => dish.id}
@@ -22,8 +28,8 @@ export default function RestaurantMenuScreen({ restaurant, onOpenDish }: Restaur
         </View>
       }
       renderItem={({ item }) => (
-        <Pressable accessibilityRole="button" accessibilityLabel={`View ${item.name} details`} onPress={() => onOpenDish(item)} style={styles.dish}>
-          <View style={styles.dishInfo}>
+        <View style={styles.dish}>
+          <Pressable accessibilityRole="button" accessibilityLabel={`View ${item.name} details`} onPress={() => onOpenDish(item)} style={styles.dishInfo}>
             <View style={[styles.foodMark, item.isVeg ? styles.vegMark : styles.nonVegMark]}>
               <View style={[styles.foodDot, item.isVeg ? styles.vegDot : styles.nonVegDot]} />
             </View>
@@ -31,23 +37,35 @@ export default function RestaurantMenuScreen({ restaurant, onOpenDish }: Restaur
             <Text style={styles.price}>₹{(item.pricePaise / 100).toFixed(2)}</Text>
             <Text style={styles.description}>{item.description}</Text>
             {item.isBestseller ? <Text style={styles.bestseller}>Bestseller</Text> : null}
+          </Pressable>
+          <View style={styles.dishActions}>
+            <Image source={{ uri: item.imageUrl }} style={styles.image} contentFit="cover" />
+            <DishCartControl
+              quantity={cart.items.find((cartItem) => cartItem.dish.id === item.id)?.quantity ?? 0}
+              onAdd={() => addDish(restaurant.id, restaurant.name, item)}
+              onIncrease={() => increase(item.id)}
+              onDecrease={() => decrease(item.id)}
+            />
           </View>
-          <Image source={{ uri: item.imageUrl }} style={styles.image} contentFit="cover" />
-        </Pressable>
+        </View>
       )}
       showsVerticalScrollIndicator={false}
     />
+    <ViewCartBar onPress={onViewCart} />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  list: { paddingHorizontal: 16, paddingBottom: 28, backgroundColor: '#fffaf6' },
+  screen: { flex: 1, backgroundColor: '#fffaf6' },
+  list: { paddingHorizontal: 16, paddingBottom: 100, backgroundColor: '#fffaf6' },
   intro: { paddingTop: 17, paddingBottom: 7 },
   cuisines: { color: '#68615d', fontSize: 14 },
   summary: { color: '#267346', fontWeight: '600', marginTop: 8 },
   sectionTitle: { color: '#292321', fontSize: 21, fontWeight: '700', marginTop: 22 },
   dish: { flexDirection: 'row', justifyContent: 'space-between', gap: 14, paddingVertical: 17, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#ded6d0' },
   dishInfo: { flex: 1 },
+  dishActions: { alignItems: 'center', gap: 8 },
   foodMark: { width: 17, height: 17, borderWidth: 1, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
   vegMark: { borderColor: '#27844c' },
   nonVegMark: { borderColor: '#c83c32' },

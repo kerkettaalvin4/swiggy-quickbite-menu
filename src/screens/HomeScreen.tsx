@@ -4,12 +4,14 @@ import RestaurantCard from '../components/RestaurantCard';
 import { restaurants as bundledRestaurants } from '../data/restaurants';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import type { Restaurant } from '../types/menu';
+import ViewCartBar from '../components/ViewCartBar';
 
 interface HomeScreenProps {
   onOpenRestaurant: (restaurant: Restaurant) => void;
+  onViewCart: () => void;
 }
 
-export default function HomeScreen({ onOpenRestaurant }: HomeScreenProps) {
+export default function HomeScreen({ onOpenRestaurant, onViewCart }: HomeScreenProps) {
   const [items, setItems] = useState<Restaurant[]>([]);
   const [loading, setLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
@@ -77,6 +79,7 @@ export default function HomeScreen({ onOpenRestaurant }: HomeScreenProps) {
   }
 
   return (
+    <View style={styles.screen}>
     <FlatList
       keyExtractor={(item) => item.id}
       data={filteredItems}
@@ -116,6 +119,8 @@ export default function HomeScreen({ onOpenRestaurant }: HomeScreenProps) {
         </View>
       }
     />
+    <ViewCartBar onPress={onViewCart} />
+    </View>
   );
 }
 
@@ -133,7 +138,8 @@ function FilterChip({ label, selected, onPress }: { label: string; selected: boo
 }
 
 const styles = StyleSheet.create({
-  list: { paddingHorizontal: 16, paddingTop: 18, paddingBottom: 24, backgroundColor: '#fffaf6' },
+  screen: { flex: 1, backgroundColor: '#fffaf6' },
+  list: { paddingHorizontal: 16, paddingTop: 18, paddingBottom: 100, backgroundColor: '#fffaf6' },
   intro: { marginBottom: 18 },
   heading: { fontSize: 23, fontWeight: '700', color: '#292321' },
   subheading: { fontSize: 14, color: '#68615d', marginTop: 5 },

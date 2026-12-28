@@ -1,5 +1,7 @@
 import { Image } from 'expo-image';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import DishCartControl from '../components/DishCartControl';
+import { useCart } from '../state/CartContext';
 import type { Dish, Restaurant } from '../types/menu';
 
 interface DishDetailsScreenProps {
@@ -8,6 +10,9 @@ interface DishDetailsScreenProps {
 }
 
 export default function DishDetailsScreen({ dish, restaurant }: DishDetailsScreenProps) {
+  const { cart, addDish, increase, decrease } = useCart();
+  const quantity = cart.items.find((item) => item.dish.id === dish.id)?.quantity ?? 0;
+
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Image source={{ uri: dish.imageUrl }} style={styles.image} contentFit="cover" />
@@ -20,14 +25,12 @@ export default function DishDetailsScreen({ dish, restaurant }: DishDetailsScree
         <Text style={styles.price}>₹{(dish.pricePaise / 100).toFixed(2)}</Text>
         <Text style={styles.rating}>★ {dish.rating.toFixed(1)} · {restaurant.name}</Text>
         <Text style={styles.description}>{dish.description}</Text>
-        <Pressable
-          accessibilityRole="button"
-          style={styles.addButton}
-          onPress={() => Alert.alert('Cart coming next', 'Adding dishes will be connected when we build cart management.')}
-        >
-          <Text style={styles.addText}>ADD</Text>
-        </Pressable>
-        <Text style={styles.note}>Cart controls will be connected in the next milestone.</Text>
+        <DishCartControl
+          quantity={quantity}
+          onAdd={() => addDish(restaurant.id, restaurant.name, dish)}
+          onIncrease={() => increase(dish.id)}
+          onDecrease={() => decrease(dish.id)}
+        />
       </View>
     </ScrollView>
   );
@@ -48,7 +51,4 @@ const styles = StyleSheet.create({
   price: { color: '#292321', fontSize: 18, marginTop: 8 },
   rating: { color: '#267346', fontWeight: '600', marginTop: 10 },
   description: { color: '#68615d', fontSize: 15, lineHeight: 22, marginTop: 16 },
-  addButton: { alignSelf: 'flex-start', minWidth: 104, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderColor: '#f26a21', borderWidth: 1, backgroundColor: '#ffffff', borderRadius: 11, marginTop: 24 },
-  addText: { color: '#d45a16', fontWeight: '700', fontSize: 15 },
-  note: { color: '#827a75', fontSize: 12, marginTop: 8 },
 });
