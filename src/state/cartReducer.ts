@@ -16,6 +16,8 @@ function clearIfEmpty(state: CartState, items: CartState['items']): CartState {
 
 export function cartReducer(state: CartState, action: CartAction): CartState {
   switch (action.type) {
+    case 'hydrate':
+      return action.cart;
     case 'add': {
       if (state.restaurantId !== null && state.restaurantId !== action.restaurantId) return state;
       const existing = state.items.find((item) => item.dish.id === action.dish.id);

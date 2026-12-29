@@ -17,7 +17,8 @@ export type CartAction =
   | { type: 'decrease'; dishId: string }
   | { type: 'remove'; dishId: string }
   | { type: 'clear' }
-  | { type: 'replace'; restaurantId: string; restaurantName: string; dish: Dish };
+  | { type: 'replace'; restaurantId: string; restaurantName: string; dish: Dish }
+  | { type: 'hydrate'; cart: CartState };
 
 export interface Bill {
   itemTotalPaise: number;
