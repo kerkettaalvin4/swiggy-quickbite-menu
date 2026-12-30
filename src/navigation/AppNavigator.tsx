@@ -2,6 +2,7 @@ import { NavigationContainer, type NavigatorScreenParams } from '@react-navigati
 import { createBottomTabNavigator, type BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator, type NativeStackScreenProps } from '@react-navigation/native-stack';
 import { StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import HomeScreen from '../screens/HomeScreen';
 import RestaurantMenuScreen from '../screens/RestaurantMenuScreen';
 import DishDetailsScreen from '../screens/DishDetailsScreen';
@@ -88,15 +89,37 @@ export default function AppNavigator() {
           tabBarStyle: styles.tabBar,
         }}
       >
-        <Tab.Screen name="Home" component={HomeStackNavigator} options={{ headerShown: false }} />
+        <Tab.Screen
+          name="Home"
+          component={HomeStackNavigator}
+          options={{
+            headerShown: false,
+            tabBarLabel: 'Home',
+            tabBarIcon: ({ color, size, focused }) => (
+              <Ionicons name={focused ? 'home' : 'home-outline'} size={size} color={color} />
+            ),
+          }}
+        />
         <Tab.Screen
           name="Favourites"
           component={FavouritesTabScreen}
+          options={{
+            tabBarIcon: ({ color, size, focused }) => (
+              <Ionicons name={focused ? 'heart' : 'heart-outline'} size={size} color={color} />
+            ),
+          }}
         />
         <Tab.Screen
           name="Cart"
           component={CartScreen}
-          options={{ title: 'Your cart', tabBarBadge: itemCount > 0 ? itemCount : undefined, tabBarBadgeStyle: { backgroundColor: '#f26a21' } }}
+          options={{
+            title: 'Your cart',
+            tabBarBadge: itemCount > 0 ? itemCount : undefined,
+            tabBarBadgeStyle: { backgroundColor: '#f26a21' },
+            tabBarIcon: ({ color, size, focused }) => (
+              <Ionicons name={focused ? 'cart' : 'cart-outline'} size={size} color={color} />
+            ),
+          }}
         />
       </Tab.Navigator>
     </NavigationContainer>
